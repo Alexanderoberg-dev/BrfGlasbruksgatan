@@ -20,3 +20,6 @@ desktop.ini
 .vscode/
 ~$*
 *.tmp
+
+# Arbetsfiler från Claude, ska inte ligga i repot
+Claude outputs/

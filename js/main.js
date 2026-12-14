@@ -237,6 +237,9 @@
   /* ---------- Kontaktformulär (Formspree via fetch) ---------- */
   const cform = $("#contact-form");
   if (cform) {
+    // Länk från mäklarsidan (/kontakt?arende=maklare) väljer rätt ärende i förväg
+    const topic = cform.elements.arende;
+    if (topic && new URLSearchParams(location.search).get("arende") === "maklare") topic.value = "Köpa eller sälja lägenhet";
     const status = $(".form-status", cform);
     const btn = $("button[type=submit]", cform);
     const btnLabel = $("span", btn);
