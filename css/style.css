@@ -549,6 +549,16 @@ p { margin: 0 0 1em; }
 .fault-card.urgent { background: #fff6f3; border-color: #f2cfc4; }
 .fault-card.urgent .fault-tag { background: #b2442a; color: #fff; }
 .fault-card.own .fault-tag { background: #fdf3dc; color: var(--ochre-deep); }
+
+/* Bokning (Nyinflyttad) */
+.booking { margin-bottom: 2.5rem; scroll-margin-top: calc(var(--header-h) + 16px); }
+.booking h2 { margin-top: .3rem; }
+.booking-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+@media (max-width: 720px) { .booking-grid { grid-template-columns: 1fr; } }
+.booking .fault-card { padding: 1.5rem; }
+.booking-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: auto 0 .8rem; padding-top: .4rem; }
+.booking .booking-actions .btn { margin: 0; }
+.booking .fault-card > .btn { margin-top: auto; }
 .fault-phone { display: flex; align-items: center; gap: .9rem; margin: .4rem 0 .9rem; padding: 1rem 1.1rem; border-radius: 16px; background: #b2442a; color: #fff; text-decoration: none; transition: background .2s, transform .15s; }
 .fault-phone:hover { background: #943720; color: #fff; transform: translateY(-2px); }
 .fault-phone svg { width: 28px; height: 28px; flex: none; }
