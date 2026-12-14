@@ -5,6 +5,8 @@
 #     SFTP_USER      – användarnamnet (oftast domännamnet)
 #     SFTP_PASSWORD  – SFTP-lösenordet
 #     SFTP_DIR       – (valfri) mappen sidan ska ligga i, standard /www
+#     SFTP_KNOWN_HOSTS – one.com-serverns publika nyckel (utdata från ssh-keyscan),
+#                        så att uppladdningen bara går till den äkta servern
 
 name: Publicera till one.com
 
@@ -17,12 +19,18 @@ concurrency:
   group: deploy-onecom
   cancel-in-progress: false
 
+# Arbetsflödet behöver bara läsa koden, inte ändra något i repot
+permissions:
+  contents: read
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Hämta koden
         uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
       - name: Installera lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
@@ -33,13 +41,22 @@ jobs:
           SFTP_USER: ${{ secrets.SFTP_USER }}
           LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
           SFTP_DIR: ${{ secrets.SFTP_DIR }}
+          SFTP_KNOWN_HOSTS: ${{ secrets.SFTP_KNOWN_HOSTS }}
         run: |
           if [ -z "$SFTP_HOST" ] || [ -z "$SFTP_USER" ] || [ -z "$LFTP_PASSWORD" ]; then
             echo "::error::SFTP_HOST, SFTP_USER eller SFTP_PASSWORD saknas under Settings → Secrets and variables → Actions."
             exit 1
           fi
+          if [ -z "$SFTP_KNOWN_HOSTS" ]; then
+            echo "::error::SFTP_KNOWN_HOSTS saknas. Kör 'ssh-keyscan $SFTP_HOST' och lägg in resultatet som secret SFTP_KNOWN_HOSTS."
+            exit 1
+          fi
+          # Servernyckeln kontrolleras: stämmer den inte avbryts uppladdningen
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SFTP_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
           LFTP="lftp --env-password -u $SFTP_USER sftp://$SFTP_HOST"
-          SETUP="set sftp:auto-confirm yes; set net:max-retries 3; set net:timeout 30;"
+          SETUP="set sftp:auto-confirm no; set sftp:connect-program 'ssh -a -x -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts'; set net:max-retries 3; set net:timeout 30;"
 
           echo "== Inloggad. Startmapp och innehåll hos one.com =="
           $LFTP -e "$SETUP pwd; cls -1 --classify; bye"
