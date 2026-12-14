@@ -94,6 +94,44 @@
     if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(() => t.scrollIntoView(), 50); }
   }
 
+  /* ---------- Vanliga frågor: filter och direktlänkar ---------- */
+  const faqFilter = $("#faq-filter");
+  if (faqFilter) {
+    const items = $$(".faq-item");
+    const groups = $$(".faq-group");
+    const empty = $("#faq-empty");
+    const toc = $(".faq-main .mk-toc");
+    items.forEach((d) => { d.dataset.text = d.textContent.toLowerCase(); });
+    faqFilter.addEventListener("input", () => {
+      const words = faqFilter.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      const hits = items.filter((d) => words.every((w) => d.dataset.text.includes(w)));
+      items.forEach((d) => {
+        const hit = hits.includes(d);
+        d.hidden = !hit;
+        // Fäll ut träffarna när de är få, och fäll ihop dem igen när sökningen töms.
+        if (words.length && hit && hits.length <= 3) {
+          if (!d.open) { d.dataset.auto = "1"; d.open = true; }
+        } else if (d.dataset.auto === "1") {
+          d.dataset.auto = "";
+          d.open = false;
+        }
+      });
+      groups.forEach((g) => { g.hidden = !$$(".faq-item", g).some((d) => !d.hidden); });
+      if (empty) empty.hidden = hits.length > 0;
+      if (toc) toc.hidden = words.length > 0;
+    });
+    // Direktlänk till en fråga, t.ex. /vanliga-fragor#tvattstuga, fäller ut svaret.
+    const openFromHash = () => {
+      const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (t && t.classList.contains("faq-item")) { t.open = true; setTimeout(() => t.scrollIntoView({ block: "start" }), 60); }
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    items.forEach((d) => d.addEventListener("toggle", () => {
+      if (d.open && d.id && d.dataset.auto !== "1") history.replaceState(null, "", "#" + d.id);
+    }));
+  }
+
   /* ---------- Dokumentlistor ---------- */
   const docRow = (d) => `
     <li><a class="doc" href="${d.file}" target="_blank" rel="noopener">
