@@ -96,6 +96,7 @@ window.BRF = {
 
   /* Dokument för nyinflyttade (sidan Nyinflyttad) */
   newcomerDocs: [
+    { title: "Trivselregler", desc: "Det som gäller för alla som bor i huset: hänsyn, trapphus, husdjur, gården och mer.", file: "dokument/trivselregler-11.pdf" },
     { title: "Välkomstbrev till medlemmar", desc: "Bra att veta som ny medlem i föreningen.", file: "dokument/Valkomstbrev-hemsida-1.pdf" },
     { title: "Information internet/tv", desc: "Uppkoppling, bredband och tv i lägenheten.", file: "dokument/internet-tv-info-2.pdf" },
     { title: "Brandskyddsregler", desc: "Så förebygger vi brand och agerar om det brinner.", file: "dokument/brandskyddsregler-3.pdf" },
@@ -121,8 +122,8 @@ window.BRF = {
   pages: [
     { title: "Startsida", url: "/", text: "välkommen bostadsrättsförening gamla limhamn malmö" },
     { title: "Nyheter", url: "/nyheter", text: "nyheter information från styrelsen arkiv" },
-    { title: "Nyinflyttad", url: "/nyinflyttad", text: "ny medlem inflyttning välkomstbrev regler tvättstuga grill sopor ventilation brand akut internet tv" },
-    { title: "Stadgar", url: "/stadgar", text: "stadgar regler föreningen förhandsgranska läsa" },
+    { title: "Nyinflyttad", url: "/nyinflyttad", text: "ny medlem inflyttning välkomstbrev regler trivselregler ordningsregler husdjur katt hund cykel störningar tvättstuga grill sopor ventilation brand akut internet tv" },
+    { title: "Stadgar", url: "/stadgar", text: "stadgar regler trivselregler ordningsregler föreningen förhandsgranska läsa" },
     { title: "Blanketter", url: "/blanketter", text: "blanketter ansökan medlemskap andrahand uthyrning utträde renovering" },
     { title: "Om oss", url: "/om-oss", text: "om föreningen fastigheten huset lägenheter styrelsen ordförande vice ordförande kassör sekreterare alexander cecilia milana gula fasaden 1950-talet gård grill" },
     { title: "Galleri", url: "/galleri", text: "bilder foton galleri" },
