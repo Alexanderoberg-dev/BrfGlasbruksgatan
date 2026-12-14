@@ -891,3 +891,12 @@ p { margin: 0 0 1em; }
   .fin-table tbody th { position: sticky; left: 0; z-index: 1; background: var(--paper); min-width: 9.5rem; box-shadow: 1px 0 0 var(--line); }
   .fin-table thead th:first-child { position: sticky; left: 0; z-index: 1; }
 }
+
+/* ---------- Föreningsstämma ---------- */
+.mk-steps.mk-steps-3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .mk-steps.mk-steps-3 { grid-template-columns: 1fr; } }
+.agenda { margin: .2rem 0 1rem; padding-left: 1.4rem; display: grid; gap: .3rem; font-size: .95rem; }
+.agenda li::marker { color: var(--sea); font-weight: 700; }
+.stamma-actions { margin: 1.2rem 0 0; }
+.stamma-dates li { grid-template-columns: 3.6rem 1fr; }
+@media (max-width: 520px) { .sub-tabs a { padding: .5rem .8rem; font-size: .88rem; } }
