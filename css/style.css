@@ -828,3 +828,66 @@ p { margin: 0 0 1em; }
 .mk-history b { font-family: var(--font-display); font-weight: 600; color: var(--sea); }
 .mk-source { display: block; font-size: .82rem; color: var(--ink-soft); }
 @media (max-width: 420px) { .mk-stats { grid-template-columns: 1fr; } }
+
+/* ---------- Undermeny (Om oss → Om föreningen / Ekonomi) ---------- */
+.nav-caret { width: 13px; height: 13px; margin-left: .25rem; vertical-align: -1px; transition: transform .2s; }
+.main-nav .has-sub { position: relative; }
+.main-nav a.is-parent { box-shadow: inset 0 0 0 1.5px currentColor; }
+@media (min-width: 1141px) {
+  .main-nav .sub-nav {
+    position: absolute; top: calc(100% + 6px); left: 50%; min-width: 190px;
+    display: flex; flex-direction: column; align-items: stretch; gap: .15rem; padding: .45rem;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
+    opacity: 0; visibility: hidden; transform: translate(-50%, -4px); transition: opacity .18s, transform .18s, visibility .18s;
+  }
+  .main-nav .sub-nav::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+  .main-nav .has-sub:hover > .sub-nav,
+  .main-nav .has-sub:focus-within > .sub-nav { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  .main-nav .has-sub:hover .nav-caret,
+  .main-nav .has-sub:focus-within .nav-caret { transform: rotate(180deg); }
+  .main-nav .sub-nav a { padding: .6rem .9rem; border-radius: 10px; color: var(--ink) !important; white-space: nowrap; }
+  .main-nav .sub-nav a::after { display: none; }
+  .main-nav .sub-nav a:hover { background: var(--sand-2) !important; }
+  .main-nav .sub-nav a[aria-current="page"] { background: var(--ink) !important; color: #fff !important; }
+}
+@media (max-width: 1140px) {
+  .main-nav { max-height: calc(100vh - var(--header-h)); max-height: calc(100dvh - var(--header-h)); overflow-y: auto; }
+  .nav-caret { display: none; }
+  .main-nav a.is-parent { box-shadow: none; }
+  .main-nav .sub-nav { margin: .1rem 0 .3rem 1.2rem; padding-left: .7rem; border-left: 2px solid var(--line); gap: .1rem; }
+  .main-nav .sub-nav a { padding: .55rem .9rem; font-size: .98rem; font-weight: 600; }
+}
+
+/* Flikar under sidrubriken (Om föreningen / Ekonomi) */
+.sub-tabs { display: inline-flex; gap: .3rem; padding: .3rem; margin-top: 1.6rem; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); }
+.sub-tabs a { padding: .55rem 1.15rem; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: .93rem; color: var(--ink); transition: background .2s, color .2s; }
+.sub-tabs a:hover { background: var(--sand-2); color: var(--ink); }
+.sub-tabs a[aria-current="page"] { background: var(--ink); color: #fff; }
+
+/* ---------- Ekonomisidan ---------- */
+.fee-steps { list-style: none; margin: 0 0 1.4rem; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.fee-steps li { display: flex; flex-direction: column; padding: 1.1rem 1.3rem; border-radius: var(--radius); background: var(--sand); border: 1px dashed var(--ochre); }
+.fee-steps li.done { border-style: solid; border-color: var(--line); }
+.fee-steps time { font-size: .85rem; font-weight: 700; color: var(--ink-soft); }
+.fee-steps strong { font-family: var(--font-display); font-size: 2rem; font-weight: 600; line-height: 1.15; color: var(--sea); }
+.fee-steps span { font-size: .88rem; color: var(--ink-soft); }
+@media (max-width: 420px) { .fee-steps { grid-template-columns: 1fr; } }
+.table-scroll { overflow-x: auto; margin-bottom: .6rem; border-radius: 14px; border: 1px solid var(--line); }
+.table-scroll:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+.fin-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: .93rem; font-variant-numeric: tabular-nums; }
+.fin-table th, .fin-table td { padding: .65rem .9rem; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.fin-table thead th { background: var(--sand); font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); }
+.fin-table th:first-child { text-align: left; white-space: normal; }
+.fin-table tbody th { font-weight: 600; }
+.fin-table tbody tr:last-child > * { border-bottom: 0; }
+.fin-table td:nth-child(2), .fin-table thead th:nth-child(2) { background: var(--sea-tint); color: var(--sea-deep); font-weight: 700; }
+.fin-table td.neg { color: #a2412b; }
+.fin-help { margin-top: 1.2rem; }
+.fin-help .kv { margin-top: .4rem; }
+.fin-more { margin: 1rem 0 0; font-size: .95rem; }
+.mk-card > p:last-child { margin-bottom: 0; }
+.content-grid > * { min-width: 0; }
+@media (max-width: 700px) {
+  .fin-table tbody th { position: sticky; left: 0; z-index: 1; background: var(--paper); min-width: 9.5rem; box-shadow: 1px 0 0 var(--line); }
+  .fin-table thead th:first-child { position: sticky; left: 0; z-index: 1; }
+}
