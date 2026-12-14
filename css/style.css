@@ -940,3 +940,15 @@ mark.faq-hit { background: #fbe3a6; color: inherit; border-radius: 3px; padding:
 @media (max-width: 350px) {
   .site-header .brand-text { display: none; }
 }
+
+/* ---------- Språklänk i sidfoten (In English) ---------- */
+.footer-meta { display: flex; align-items: center; gap: .6rem 1.4rem; flex-wrap: wrap; }
+.site-footer .lang-link { display: inline-flex; align-items: center; gap: .4rem; color: rgba(255,255,255,.8); padding: .2rem .7rem .2rem .55rem; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; transition: border-color .2s, color .2s; }
+.site-footer .lang-link:hover { color: var(--ochre); border-color: var(--ochre); text-decoration: none; }
+.site-footer .lang-link svg { width: 1em; height: 1em; flex: none; }
+.site-footer .lang-link[aria-current="page"] { color: var(--ochre); border-color: rgba(217,164,59,.5); }
+
+/* ---------- Engelska sidan ---------- */
+.en-page { max-width: none; }
+.en-page h2 { scroll-margin-top: calc(var(--header-h) + 16px); }
+.en-page h2:first-of-type { margin-top: .5rem; }
