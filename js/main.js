@@ -73,7 +73,8 @@
           const t = strip(body).replace(/\s+/g, " ").trim();
           return t.length > 160 ? t.slice(0, 157).replace(/\s+\S*$/, "") + "…" : t;
         })();
-        return { id, date, title: n.title, excerpt, body, author: (n.author || "").trim() || "Styrelsen" };
+        const image = /^\/?bilder\/[^"'<>]+\.(jpe?g|png|webp)$/i.test(String(n.image || "").trim()) ? "/" + String(n.image).trim().replace(/^\//, "") : "";
+        return { id, date, title: n.title, excerpt, body, image, imageAlt: (n.imageAlt || "").trim(), author: (n.author || "").trim() || "Styrelsen" };
       })
       .sort((x, y) => (x.date < y.date ? 1 : x.date > y.date ? -1 : 0));
   };
@@ -99,6 +100,7 @@
         <article class="post" id="${n.id}" data-month="${n.date.slice(0, 7)}">
           <div class="post-meta"><time datetime="${n.date}">${fmtDate(n.date)}</time><span>${esc(n.author)}</span></div>
           <h2>${esc(n.title)}</h2>
+          ${n.image ? `<figure class="post-image"><img src="${esc(n.image)}" alt="${esc(n.imageAlt)}" loading="lazy"></figure>` : ""}
           ${n.body}
           <p class="signature">Med vänliga hälsningar,<br>${esc(n.author)}</p>
         </article>`).join("") || "<p>Inga nyheter just nu.</p>";

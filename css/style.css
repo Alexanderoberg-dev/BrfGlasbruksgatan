@@ -389,6 +389,8 @@ p { margin: 0 0 1em; }
 .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; font-size: .88rem; color: var(--ink-soft); margin-bottom: .8rem; }
 .post-meta time { font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ochre-deep); }
 .post h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.post-image { margin: 0 0 1.2rem; }
+.post-image img, .post img { display: block; max-width: 100%; height: auto; border-radius: 16px; }
 .post ul { margin: 0 0 1em; padding-left: 1.2rem; }
 .post li { margin-bottom: .45rem; }
 .post .signature { font-style: italic; color: var(--ink-soft); margin-top: 1.2rem; }
