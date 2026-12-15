@@ -22,7 +22,9 @@ Glöm inte den dolda filen `.htaccess` – den sköter https, felsidan och omdir
 | `kontakt.html` | Kontaktuppgifter och karta |
 | `integritetspolicy.html` | Integritetspolicy |
 | `css/style.css` | All design (färger överst i filen) |
-| `js/data.js` | **Nyheter, dokument och blanketter – här uppdaterar du innehållet** |
+| `data/nyheter.json` | **Nyheterna** (redigeras enklast i Pages CMS) |
+| `.pages.yml` | Inställningar för Pages CMS (nyhetsformuläret) |
+| `js/data.js` | **Dokument och blanketter – här uppdaterar du innehållet** |
 | `js/main.js` | Meny, sök, galleri m.m. |
 | `bilder/`, `dokument/`, `fonts/` | Bilder, PDF:er och typsnitt |
 | `.htaccess` | Serverinställningar för one.com |
@@ -55,8 +57,12 @@ HTML-kommentaren ovanför raden påverkar inte hashen, bara skriptets innehåll 
 
 ## Lägga till en nyhet
 
-Öppna `js/data.js`, kopiera ett nyhetsblock och klistra in det **överst** i `news`-listan.
-Ändra `id`, `date`, `title`, `excerpt` och `body`. Nyheten syns direkt på startsidan och nyhetssidan och går att söka efter.
+Enklast: logga in på [app.pagescms.org](https://app.pagescms.org) med GitHub, öppna repot och välj **Nyheter**.
+Klicka på lägg till, fyll i rubrik, datum och text och spara. Pages CMS sparar i `data/nyheter.json`
+som en commit på `main`, och hemsidan publiceras automatiskt på one.com efter någon minut.
+Bilder som laddas upp i texten hamnar i `bilder/nyheter/`.
+
+Det går också att redigera `data/nyheter.json` direkt. Nyheterna sorteras efter datum, så ordningen i filen spelar ingen roll.
 
 ## Lägga till ett dokument eller en blankett
 

@@ -1,101 +1,13 @@
 /* ==========================================================
-   INNEHÅLL – här uppdaterar du nyheter och dokument.
-   Nyheterna visas automatiskt på startsidan (de 3 senaste)
-   och på sidan Nyheter. Nyast först i listan.
+   INNEHÅLL – dokument, blanketter och sökindex.
 
-   Så lägger du till en nyhet:
-   1. Kopiera ett av blocken { ... } nedan och klistra in överst i listan.
-   2. Ändra id (unikt, inga mellanslag), datum (ÅÅÅÅ-MM-DD), rubrik,
-      ingress (kort sammanfattning) och text (stycken i en lista).
+   NYHETERNA ligger INTE här längre, utan i data/nyheter.json.
+   Enklast är att lägga in nyheter via Pages CMS (app.pagescms.org),
+   som sparar direkt i den filen. main.js läser in filen och visar
+   nyheterna på startsidan (de 3 senaste) och på sidan Nyheter.
    ========================================================== */
 
 window.BRF = {
-  news: [
-    {
-      id: "Ny-hemsida-moderniserad",
-      date: "2026-12-09",
-      title: "Välkommen till vår nya hemsida",
-      excerpt: "Hemsidan uppdateras i takt med att vi moderniserar föreningen.",
-      body: [
-        "Hej alla boende. I takt med att vi jobbar på att modernisera föreningen har nu hemsidan fått en rejäl uppgradering.",
-        "Här är några av nyheterna:",
-        "<ul><li><strong>Ny design</strong> som fungerar lika bra i mobilen som på datorn.</li><li><strong>Felanmälan på ett ställe.</strong> Under <a href=\"/kontakt#felanmalan\">Kontakt</a> ser du direkt vad du gör vid akuta fel och vid fel som kan vänta, och vem som ansvarar för vad.</li><li><strong>Logga in på PHM Digital</strong> direkt från hemsidan med knappen <em>Logga in</em> uppe till höger.</li><li><strong>Kontaktformulär</strong> där du kan skicka frågor direkt till styrelsen.</li><li><strong>Uppdaterade dokument och regler</strong> under <a href=\"/nyinflyttad\">Nyinflyttad</a>, med nytt och tydligare utseende.</li><li><strong>Stadgarna</strong> kan nu läsas direkt på hemsidan utan att laddas ner.</li><li><strong>Presentation av styrelsen</strong> under <a href=\"/om-oss\">Om oss</a>.</li><li><strong>Sökfunktion</strong>, så att du snabbt hittar blanketter, regler och nyheter.</li></ul>",
-        "<strong>Uppdatering:</strong> Sedan hemsidan lanserades har vi lagt till ännu mer:",
-        "<ul><li><strong>Vanliga frågor</strong> med svar om allt från taggar och nycklar till förråd, cyklar och försäkring. Du hittar dem under <a href=\"/vanliga-fragor\">Vanliga frågor</a> och via länken längst ner på varje sida.</li><li><strong>Bokning av tvättstuga och övernattningslägenhet.</strong> Under <a href=\"/nyinflyttad#bokning\">Nyinflyttad</a> ser du hur du bokar tvättid, även på webben, och hur du bokar föreningens nya övernattningslägenhet.</li><li><strong>Nya trivselregler</strong> som samlar det som gäller för alla som bor i huset. Läs dem här: <a href=\"/dokument/trivselregler-11.pdf\" target=\"_blank\" rel=\"noopener\">Trivselregler (PDF)</a>.</li><li><strong>Ekonomi</strong> med avgifter, nyckeltal och årsredovisningarna för 2020–2025, under <a href=\"/ekonomi\">Om oss → Ekonomi</a>. Där finns även föreningens energideklaration.</li><li><strong>Föreningsstämma</strong> under <a href=\"/stamma\">Om oss → Stämma</a>, med datum för nästa stämma, hur du lämnar en motion och hur du röstar med fullmakt.</li><li><strong>För mäklare</strong>, en ny sida i menyn med samlad information för dig som ska köpa eller sälja en lägenhet hos oss: <a href=\"/maklare\">För mäklare</a>.</li><li><strong>In English</strong>, en kort sammanfattning på engelska för boende och besökare som inte läser svenska: <a href=\"/english\">In English</a>.</li><li><strong>Telefonnummer till ordföranden</strong> finns nu under <a href=\"/kontakt\">Kontakt</a>.</li></ul>",
-        "Har du synpunkter eller förslag på vad mer som borde finnas på hemsidan? Hör gärna av dig via <a href=\"/kontakt#formular\">kontaktformuläret</a>."
-      ],
-      author: "Styrelsen"
-    },
-    {
-      id: "varen-nalkas-2026",
-      date: "2026-03-12",
-      title: "Våren nalkas och lite nyheter på hemsidan",
-      excerpt: "Våren är på väg och på hemsidan finns nu föreningens stadgar samlade under en egen menyflik.",
-      body: [
-        "Hej! Nu nalkas våren för fullt och vi ser fram emot en varm och härlig vår tillsammans med er.",
-        "På hemsidan finns nu en ny flik, <a href=\"/stadgar\">Stadgar</a>, där du snabbt hittar föreningens stadgar.",
-        "Vi rekommenderar att alla läser igenom dem minst en gång – de innehåller mycket nyttig information om vad som gäller i föreningen."
-      ],
-      author: "Styrelsen"
-    },
-    {
-      id: "element-och-tatningslister",
-      date: "2024-12-18",
-      title: "God jul samt information gällande element och tätningslister",
-      excerpt: "Informationen om element och tätningslister som delades ut i veckan finns nu även här på hemsidan.",
-      body: [
-        "Tidigare i veckan fick alla ett papper med information om elementen samt tätningslister. Informationen finns även att läsa här: <a href=\"dokument/Rekommendation-tatningslister-final.pdf\" target=\"_blank\" rel=\"noopener\">Rekommendation tätningslister (PDF)</a>.",
-        "Vi i styrelsen önskar er alla en god jul och ett gott nytt år!"
-      ],
-      author: "Styrelsen"
-    },
-    {
-      id: "blanketter-pa-hemsidan",
-      date: "2024-09-26",
-      title: "Nu finns det blanketter att hämta direkt från hemsidan",
-      excerpt: "Under fliken Blanketter kan du ladda ner, fylla i och spara föreningens blanketter.",
-      body: [
-        "Nu kan du hämta föreningens blanketter direkt från hemsidan under fliken <a href=\"/blanketter\">Blanketter</a>.",
-        "Blanketterna går att fylla i digitalt och spara som PDF. Skriv sedan ut den ifyllda blanketten och lägg den i styrelsens brevlåda i entrén mot Glasbruksgatan 2B."
-      ],
-      author: "Styrelsen"
-    },
-    {
-      id: "hemsidan-uppdateras",
-      date: "2024-09-06",
-      title: "Hemsidan uppdateras för fullt",
-      excerpt: "Vi arbetar med att göra hemsidan så bra och användarvänlig som möjligt.",
-      body: [
-        "Hemsidan uppdateras just nu för fullt så att den ska bli så bra och användarvänlig som möjligt.",
-        "Har du synpunkter eller förslag på vad som borde finnas här? Hör gärna av dig till styrelsen på <a href=\"mailto:styrelsen@brfglasbruksgatan.se\">styrelsen@brfglasbruksgatan.se</a>."
-      ],
-      author: "Styrelsen"
-    },
-    {
-      id: "kameraovervakning-kallarforrad",
-      date: "2024-08-26",
-      title: "Kameraövervakning i källarförråd",
-      excerpt: "Som beslutades på årsstämman är nu kameror installerade i källarförråden för ökad trygghet.",
-      body: [
-        "Som meddelades på årsstämman har vi nu kopplat in kameror i källarförråden. Syftet är att öka säkerheten i fastigheten så att alla kan känna sig trygga med att förvara sina saker där.",
-        "Installationen är utförd av Bravida, som är behörig installatör, och kameraövervakningen följer gällande integritetsregler och GDPR.",
-        "Har du frågor är du välkommen att mejla styrelsen på <a href=\"mailto:styrelsen@brfglasbruksgatan.se\">styrelsen@brfglasbruksgatan.se</a>."
-      ],
-      author: "Styrelsen"
-    },
-    {
-      id: "valkommen",
-      date: "2024-02-18",
-      title: "Välkommen till BRF Glasbruksgatan i Limhamns officiella hemsida",
-      excerpt: "Här hittar du nyheter och annan nyttig information om föreningen.",
-      body: [
-        "Hej och välkommen till vår officiella hemsida. Här kommer du att hitta nyheter och annan nyttig information.",
-        "Nyheter publiceras när det finns något som kan vara av intresse för boende i föreningen eller för dig som funderar på att köpa en lägenhet hos oss."
-      ],
-      author: "Styrelsen"
-    }
-  ],
-
   /* Dokument för nyinflyttade (sidan Nyinflyttad) */
   newcomerDocs: [
     { title: "Trivselregler", desc: "Det som gäller för alla som bor i huset: hänsyn, trapphus, husdjur, gården och mer.", file: "dokument/trivselregler-11.pdf" },

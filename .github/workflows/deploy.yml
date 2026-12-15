@@ -96,6 +96,7 @@ jobs:
               --exclude .github/ \
               --exclude '^Claude outputs/' \
               --exclude README.md \
+              --exclude-glob .pages.yml \
               ./ $SFTP_DIR;
             bye"
           echo "Klart! Hemsidan är publicerad på one.com."

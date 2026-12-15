@@ -1,0 +1,51 @@
+# Inställningar för Pages CMS (https://app.pagescms.org)
+# Här styrs vilket formulär som visas när du lägger in nyheter.
+# Varje gång du sparar i Pages CMS blir det en commit på main,
+# och hemsidan publiceras automatiskt på one.com efter någon minut.
+
+media:
+  input: bilder/nyheter
+  output: /bilder/nyheter
+  extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: nyheter
+    label: Nyheter
+    type: file
+    path: data/nyheter.json
+    list: true
+    fields:
+      - name: title
+        label: Rubrik
+        type: string
+        required: true
+      - name: date
+        label: Datum
+        type: date
+        required: true
+        description: Nyheterna sorteras automatiskt efter datum, nyast först.
+        options:
+          format: yyyy-MM-dd
+      - name: excerpt
+        label: Ingress
+        type: text
+        description: En eller två meningar som visas på startsidan. Lämnas den tom tas början av texten.
+      - name: body
+        label: Text
+        type: rich-text
+        required: true
+        options:
+          format: html
+          maxsize: 2MB
+      - name: author
+        label: Avsändare
+        type: string
+        default: Styrelsen
+        description: Visas under nyheten ("Med vänliga hälsningar, …").
+      - name: id
+        label: Webbadress (valfri)
+        type: string
+        description: Del av länken till nyheten, t.ex. `stamma-2027` ger /nyheter#stamma-2027. Lämnas den tom skapas den av rubriken. Ändra den inte på en nyhet som redan är publicerad, då slutar gamla länkar fungera.
+        pattern:
+          regex: "^[A-Za-z0-9-]*$"
+          message: Bara bokstäver a–z, siffror och bindestreck, inga mellanslag eller å/ä/ö.

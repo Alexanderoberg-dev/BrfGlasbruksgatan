@@ -1,7 +1,7 @@
 /* BRF Glasbruksgatan – gemensamt skript för alla sidor */
 (function () {
   "use strict";
-  const data = window.BRF || { news: [], newcomerDocs: [], forms: [], pages: [] };
+  const data = window.BRF || { newcomerDocs: [], forms: [], pages: [] };
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
 
@@ -49,50 +49,97 @@
     $$("a", nav).forEach((a) => a.addEventListener("click", () => { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }));
   }
 
-  /* ---------- Nyheter: startsidan ---------- */
-  const latest = $("#latest-news");
-  if (latest) {
-    latest.innerHTML = data.news.slice(0, 3).map((n) => `
-      <a class="news-card reveal" href="/nyheter#${n.id}">
-        <time datetime="${n.date}">${fmtDate(n.date)}</time>
-        <h3>${esc(n.title)}</h3>
-        <p>${esc(n.excerpt)}</p>
-        <span class="more">Läs mer →</span>
-      </a>`).join("");
-  }
+  /* ---------- Nyheter ----------
+     Nyheterna ligger i data/nyheter.json (redigeras i Pages CMS) och hämtas här.
+     body är HTML från Pages CMS. Äldre format med en lista av stycken fungerar också. */
+  let revealObserve = null;          // sätts när animationsobservatören finns (längre ner)
+  const revealPending = [];
+  const revealLater = (els) => els.forEach((el) => (revealObserve ? revealObserve(el) : revealPending.push(el)));
+  const slug = (s) => String(s).toLowerCase().replace(/[åä]/g, "a").replace(/ö/g, "o").replace(/é/g, "e")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "nyhet";
+  const bodyHtml = (b) => Array.isArray(b) ? b.map((p) => /^\s*<(ul|ol)\b/i.test(p) ? p : `<p>${p}</p>`).join("") : String(b || "");
+  const searchIndexNews = [];        // fylls när nyheterna laddats, används av sökningen
 
-  /* ---------- Nyheter: arkivsidan ---------- */
-  const list = $("#news-list");
-  if (list) {
-    list.innerHTML = data.news.map((n) => `
-      <article class="post" id="${n.id}" data-month="${n.date.slice(0, 7)}">
-        <div class="post-meta"><time datetime="${n.date}">${fmtDate(n.date)}</time><span>${esc(n.author || "Styrelsen")}</span></div>
-        <h2>${esc(n.title)}</h2>
-        ${n.body.map((p) => /^\s*<(ul|ol)\b/i.test(p) ? p : `<p>${p}</p>`).join("")}
-        <p class="signature">Med vänliga hälsningar,<br>${esc(n.author || "Styrelsen")}</p>
-      </article>`).join("");
+  const prepNews = (raw) => {
+    const used = {};
+    return (Array.isArray(raw) ? raw : [])
+      .filter((n) => n && n.title && /^\d{4}-\d{2}-\d{2}/.test(String(n.date || "")))
+      .map((n) => {
+        const date = String(n.date).slice(0, 10);
+        const body = bodyHtml(n.body);
+        let id = String(n.id || "").trim().replace(/[^A-Za-z0-9-]/g, "") || slug(n.title);
+        if (used[id]) id += "-" + (++used[id]); else used[id] = 1;
+        const excerpt = (n.excerpt || "").trim() || (() => {
+          const t = strip(body).replace(/\s+/g, " ").trim();
+          return t.length > 160 ? t.slice(0, 157).replace(/\s+\S*$/, "") + "…" : t;
+        })();
+        return { id, date, title: n.title, excerpt, body, author: (n.author || "").trim() || "Styrelsen" };
+      })
+      .sort((x, y) => (x.date < y.date ? 1 : x.date > y.date ? -1 : 0));
+  };
 
-    const counts = {};
-    data.news.forEach((n) => { const k = n.date.slice(0, 7); counts[k] = (counts[k] || 0) + 1; });
-    const archive = $("#news-archive");
-    if (archive) {
-      archive.innerHTML = `<li><a href="#" data-month="" class="active">Alla nyheter <small>${data.news.length}</small></a></li>` +
-        Object.keys(counts).map((k) => {
-          const [y, m] = k.split("-").map(Number);
-          const label = months[m - 1].charAt(0).toUpperCase() + months[m - 1].slice(1) + " " + y;
-          return `<li><a href="#" data-month="${k}">${label} <small>${counts[k]}</small></a></li>`;
-        }).join("");
-      archive.addEventListener("click", (e) => {
-        const a = e.target.closest("a"); if (!a) return;
-        e.preventDefault();
-        $$("a", archive).forEach((x) => x.classList.toggle("active", x === a));
-        const m = a.dataset.month;
-        $$(".post", list).forEach((p) => { p.hidden = m && p.dataset.month !== m; });
-        list.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
+  const renderNews = (news) => {
+    const latest = $("#latest-news");
+    if (latest) {
+      latest.innerHTML = news.length ? news.slice(0, 3).map((n) => `
+        <a class="news-card reveal" href="/nyheter#${n.id}">
+          <time datetime="${n.date}">${fmtDate(n.date)}</time>
+          <h3>${esc(n.title)}</h3>
+          <p>${esc(n.excerpt)}</p>
+          <span class="more">Läs mer →</span>
+        </a>`).join("") : '<p class="news-empty">Inga nyheter just nu.</p>';
+      const cards = $$(".news-card", latest);
+      cards.forEach((c, i) => c.style.setProperty("--stagger", i * 90 + "ms"));
+      revealLater(cards);
     }
-    if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(() => t.scrollIntoView(), 50); }
-  }
+
+    const list = $("#news-list");
+    if (list) {
+      list.innerHTML = news.map((n) => `
+        <article class="post" id="${n.id}" data-month="${n.date.slice(0, 7)}">
+          <div class="post-meta"><time datetime="${n.date}">${fmtDate(n.date)}</time><span>${esc(n.author)}</span></div>
+          <h2>${esc(n.title)}</h2>
+          ${n.body}
+          <p class="signature">Med vänliga hälsningar,<br>${esc(n.author)}</p>
+        </article>`).join("") || "<p>Inga nyheter just nu.</p>";
+
+      const counts = {};
+      news.forEach((n) => { const k = n.date.slice(0, 7); counts[k] = (counts[k] || 0) + 1; });
+      const archive = $("#news-archive");
+      if (archive) {
+        archive.innerHTML = `<li><a href="#" data-month="" class="active">Alla nyheter <small>${news.length}</small></a></li>` +
+          Object.keys(counts).map((k) => {
+            const [y, m] = k.split("-").map(Number);
+            const label = months[m - 1].charAt(0).toUpperCase() + months[m - 1].slice(1) + " " + y;
+            return `<li><a href="#" data-month="${k}">${label} <small>${counts[k]}</small></a></li>`;
+          }).join("");
+        archive.addEventListener("click", (e) => {
+          const a = e.target.closest("a"); if (!a) return;
+          e.preventDefault();
+          $$("a", archive).forEach((x) => x.classList.toggle("active", x === a));
+          const m = a.dataset.month;
+          $$(".post", list).forEach((p) => { p.hidden = m && p.dataset.month !== m; });
+          list.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+      if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) setTimeout(() => t.scrollIntoView(), 50); }
+    }
+
+    searchIndexNews.length = 0;
+    news.forEach((n) => searchIndexNews.push({ type: "Nyhet · " + fmtDate(n.date), title: n.title, url: "/nyheter#" + n.id, text: strip(n.body), snip: n.excerpt }));
+  };
+
+  const newsFailed = () => {
+    const msg = '<p class="news-empty">Nyheterna kunde inte laddas just nu. Försök att ladda om sidan.</p>';
+    const latest = $("#latest-news"), list = $("#news-list");
+    if (latest) latest.innerHTML = msg;
+    if (list) list.innerHTML = msg;
+  };
+
+  fetch("/data/nyheter.json", { cache: "no-cache" })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((raw) => renderNews(prepNews(raw)))
+    .catch(newsFailed);
 
   /* ---------- Vanliga frågor: filter och direktlänkar ---------- */
   const faqFilter = $("#faq-filter");
@@ -191,9 +238,8 @@
   }
 
   /* ---------- Sök ---------- */
-  const index = [
+  const baseIndex = [
     ...data.pages.map((p) => ({ type: "Sida", title: p.title, url: p.url, text: p.text, snip: "", ext: p.ext })),
-    ...data.news.map((n) => ({ type: "Nyhet · " + fmtDate(n.date), title: n.title, url: "/nyheter#" + n.id, text: strip(n.body.join(" ")), snip: n.excerpt })),
     ...data.newcomerDocs.map((d) => ({ type: "Dokument", title: d.title, url: d.file, text: d.desc, snip: d.desc, ext: true })),
     ...data.forms.map((f) => ({ type: "Blankett", title: f.title, url: f.file, text: f.desc + " " + f.tag, snip: f.desc, ext: true })),
     { type: "Dokument", title: "Stadgar", url: "dokument/Stadgar.pdf", text: "stadgar föreningens regler", snip: "Föreningens stadgar som PDF", ext: true }
@@ -228,7 +274,7 @@
       return;
     }
     const terms = q.split(/\s+/);
-    const hits = index
+    const hits = [...baseIndex, ...searchIndexNews]
       .map((it) => {
         const t = norm(it.title), b = norm(it.text);
         let score = 0;
@@ -425,7 +471,9 @@
       entries.forEach((en) => { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } });
     }, { rootMargin: "0px 0px -10% 0px" });
     targets.forEach((el) => io.observe(el));
-  } else targets.forEach(show);
+    revealObserve = (el) => io.observe(el);
+  } else revealObserve = show;
+  revealPending.splice(0).forEach(revealObserve);
   // Rubriker högst upp visas direkt när sidan laddats
   requestAnimationFrame(() => $$(".hero h1, .page-hero h1").forEach((h) => h.classList.add("in")));
 
