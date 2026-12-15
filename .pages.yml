@@ -1,7 +1,8 @@
 # Inställningar för Pages CMS (https://app.pagescms.org)
-# Här styrs vilket formulär som visas när du lägger in nyheter.
-# Varje gång du sparar i Pages CMS blir det en commit på main,
-# och hemsidan publiceras automatiskt på one.com efter någon minut.
+# Här styrs formuläret för nyheter. Varje nyhet är en egen fil i data/nyheter/.
+# Varje gång du sparar i Pages CMS blir det en commit på main, och hemsidan
+# publiceras automatiskt på one.com efter någon minut. Vid publiceringen samlas
+# alla nyheter ihop till data/nyheter.json (se .github/workflows/deploy.yml).
 
 media:
   input: bilder/nyheter
@@ -11,9 +12,18 @@ media:
 content:
   - name: nyheter
     label: Nyheter
-    type: file
-    path: data/nyheter.json
-    list: true
+    type: collection
+    path: data/nyheter
+    format: json
+    filename: "{date}-{primary}.json"
+    view:
+      primary: title
+      fields: [title, date]
+      sort: [date, title]
+      search: [title]
+      default:
+        sort: date
+        order: desc
     fields:
       - name: title
         label: Rubrik
@@ -23,13 +33,13 @@ content:
         label: Datum
         type: date
         required: true
-        description: Nyheterna sorteras automatiskt efter datum, nyast först.
+        description: Nyheterna visas efter datum på hemsidan, nyast först.
         options:
           format: yyyy-MM-dd
       - name: excerpt
         label: Ingress
         type: text
-        description: En eller två meningar som visas på startsidan. Lämnas den tom tas början av texten.
+        description: En eller två meningar som visas på startsidan. Lämnas den tom används början av texten.
       - name: body
         label: Text
         type: rich-text
@@ -43,9 +53,6 @@ content:
         default: Styrelsen
         description: Visas under nyheten ("Med vänliga hälsningar, …").
       - name: id
-        label: Webbadress (valfri)
+        label: Webbadress
         type: string
-        description: Del av länken till nyheten, t.ex. `stamma-2027` ger /nyheter#stamma-2027. Lämnas den tom skapas den av rubriken. Ändra den inte på en nyhet som redan är publicerad, då slutar gamla länkar fungera.
-        pattern:
-          regex: "^[A-Za-z0-9-]*$"
-          message: Bara bokstäver a–z, siffror och bindestreck, inga mellanslag eller å/ä/ö.
+        hidden: true

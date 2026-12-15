@@ -23,3 +23,6 @@ desktop.ini
 
 # Arbetsfiler från Claude, ska inte ligga i repot
 Claude outputs/
+
+# Byggs automatiskt vid publicering av data/nyheter/*.json (se deploy.yml)
+data/nyheter.json

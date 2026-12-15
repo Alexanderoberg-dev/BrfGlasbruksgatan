@@ -1,9 +1,9 @@
 /* ==========================================================
    INNEHÅLL – dokument, blanketter och sökindex.
 
-   NYHETERNA ligger INTE här längre, utan i data/nyheter.json.
+   NYHETERNA ligger INTE här längre, utan som egna filer i data/nyheter/.
    Enklast är att lägga in nyheter via Pages CMS (app.pagescms.org),
-   som sparar direkt i den filen. main.js läser in filen och visar
+   som sparar en fil per nyhet. main.js läser in dem och visar
    nyheterna på startsidan (de 3 senaste) och på sidan Nyheter.
    ========================================================== */
 

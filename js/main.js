@@ -50,7 +50,7 @@
   }
 
   /* ---------- Nyheter ----------
-     Nyheterna ligger i data/nyheter.json (redigeras i Pages CMS) och hämtas här.
+     Varje nyhet är en egen fil i data/nyheter/ (redigeras i Pages CMS) och hämtas här.
      body är HTML från Pages CMS. Äldre format med en lista av stycken fungerar också. */
   let revealObserve = null;          // sätts när animationsobservatören finns (längre ner)
   const revealPending = [];
@@ -67,7 +67,7 @@
       .map((n) => {
         const date = String(n.date).slice(0, 10);
         const body = bodyHtml(n.body);
-        let id = String(n.id || "").trim().replace(/[^A-Za-z0-9-]/g, "") || slug(n.title);
+        let id = String(n.id || "").trim().replace(/[^A-Za-z0-9-]/g, "") || String(n.fil || "").replace(/[^A-Za-z0-9-]/g, "") || slug(n.title);
         if (used[id]) id += "-" + (++used[id]); else used[id] = 1;
         const excerpt = (n.excerpt || "").trim() || (() => {
           const t = strip(body).replace(/\s+/g, " ").trim();
@@ -136,8 +136,17 @@
     if (list) list.innerHTML = msg;
   };
 
-  fetch("/data/nyheter.json", { cache: "no-cache" })
-    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  // På hemsidan: data/nyheter.json, som byggs vid publiceringen av alla filer i data/nyheter/.
+  // Lokalt (Live Server) finns inte den filen, så då läses filerna i mappen direkt.
+  const getJson = (url) => fetch(url, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const loadFolder = () => fetch("/data/nyheter/", { cache: "no-cache" })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then((html) => {
+      const urls = [...new Set([...html.matchAll(/href="([^"]+?\.json)"/gi)].map((m) => new URL(m[1], location.origin + "/data/nyheter/").pathname))];
+      return Promise.all(urls.map((u) => getJson(u).then((n) => Object.assign({}, n, { fil: decodeURIComponent(u.split("/").pop()).replace(/\.json$/i, "") }))));
+    });
+  const onSite = /(^|\.)brfglasbruksgatan\.se$/.test(location.hostname);
+  (onSite ? getJson("/data/nyheter.json") : loadFolder().catch(() => getJson("/data/nyheter.json")))
     .then((raw) => renderNews(prepNews(raw)))
     .catch(newsFailed);
 
