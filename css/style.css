@@ -409,6 +409,10 @@ p { margin: 0 0 1em; }
 .gallery button:nth-child(5n+4),
 .gallery button:nth-child(5n) { grid-column: span 6; grid-row: span 2; }
 .gallery button:nth-child(5n+1):last-child { grid-column: span 12; }
+/* Två bilder bredvid varandra, t.ex. på övernattningssidan. */
+.gallery.gallery-pair { margin-bottom: 1.4rem; grid-auto-rows: 160px; }
+.gallery.gallery-pair button:nth-child(n) { grid-column: span 6; grid-row: span 2; }
+@media (max-width: 560px) { .gallery.gallery-pair { grid-auto-rows: 110px; } .gallery.gallery-pair button:nth-child(n) { grid-column: span 12; } }
 .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
 .gallery button:hover img { transform: scale(1.04); }
 @media (max-width: 700px) {
@@ -915,6 +919,10 @@ p { margin: 0 0 1em; }
 .stamma-actions { margin: 1.2rem 0 0; }
 .stamma-dates li { grid-template-columns: 3.6rem 1fr; }
 @media (max-width: 520px) { .sub-tabs a { padding: .5rem .8rem; font-size: .88rem; } }
+@media (max-width: 440px) { .sub-tabs { display: grid; grid-template-columns: 1fr 1fr; border-radius: 22px; } .sub-tabs a { text-align: center; } }
+.mk-card-head h2 { overflow-wrap: anywhere; hyphens: auto; }
+/* Långa ord i sidrubriken (t.ex. Övernattningslägenhet) får inte spräcka mobilvyn. */
+@media (max-width: 520px) { .page-overnattning .page-hero h1 { font-size: clamp(1.9rem, 8.6vw, 2.4rem); } }
 
 /* ---------- Vanliga frågor (vanliga-fragor.html) ---------- */
 .faq-search { position: relative; max-width: 560px; margin-top: 1.6rem; }
