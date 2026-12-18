@@ -231,7 +231,7 @@
     const show = (i) => {
       idx = (i + items.length) % items.length;
       const src = $("img", items[idx]);
-      img.src = src.currentSrc || src.src;
+      img.src = src.dataset.full || src.currentSrc || src.src;
       img.alt = src.alt;
     };
     const close = () => { lb.classList.remove("open"); items[idx].focus(); };

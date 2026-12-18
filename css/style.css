@@ -402,10 +402,13 @@ p { margin: 0 0 1em; }
   padding: 0; border: 0; border-radius: var(--radius); overflow: hidden; cursor: zoom-in; position: relative;
   background: linear-gradient(160deg, var(--sand-2), var(--line));
 }
-.gallery button:nth-child(1) { grid-column: span 7; grid-row: span 2; }
-.gallery button:nth-child(2) { grid-column: span 5; }
-.gallery button:nth-child(3) { grid-column: span 5; }
-.gallery button:nth-child(n+4) { grid-column: span 6; grid-row: span 2; }
+/* Mönster som upprepas var femte bild: stor + två små, sedan två halva. */
+.gallery button:nth-child(5n+1) { grid-column: span 7; grid-row: span 2; }
+.gallery button:nth-child(5n+2),
+.gallery button:nth-child(5n+3) { grid-column: span 5; }
+.gallery button:nth-child(5n+4),
+.gallery button:nth-child(5n) { grid-column: span 6; grid-row: span 2; }
+.gallery button:nth-child(5n+1):last-child { grid-column: span 12; }
 .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
 .gallery button:hover img { transform: scale(1.04); }
 @media (max-width: 700px) {
