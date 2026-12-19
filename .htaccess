@@ -72,10 +72,10 @@ RewriteRule ^2024/02/18/inlagg1/?$                                              
 RewriteRule ^\d{4}/\d{2}/\d{2}/[^/]+/?$                                          /nyheter                              [R=301,L]
 
 # ---------- Gamla filer i wp-content -> nya mappar ----------
-RewriteRule ^wp-content/uploads/\d{4}/\d{2}/header-scaled[^/]*\.jpg$   /bilder/header.jpg    [R=301,L]
-RewriteRule ^wp-content/uploads/\d{4}/\d{2}/Glasbruksgatan[^/]*\.jpg$  /bilder/fasad.jpg     [R=301,L]
-RewriteRule ^wp-content/uploads/\d{4}/\d{2}/3-1[^/]*\.jpg$             /bilder/galleri-1.jpg [R=301,L]
-RewriteRule ^wp-content/uploads/\d{4}/\d{2}/2(-[^/]*)?\.jpg$           /bilder/galleri-2.jpg [R=301,L]
+RewriteRule ^wp-content/uploads/\d{4}/\d{2}/header-scaled[^/]*\.jpg$   /bilder/galleri-tradgard-sommar.webp [R=301,L]
+RewriteRule ^wp-content/uploads/\d{4}/\d{2}/Glasbruksgatan[^/]*\.jpg$  /bilder/galleri-innergard-fasad.webp [R=301,L]
+RewriteRule ^wp-content/uploads/\d{4}/\d{2}/3-1[^/]*\.jpg$             /bilder/galleri-gard-ovanifran.webp [R=301,L]
+RewriteRule ^wp-content/uploads/\d{4}/\d{2}/2(-[^/]*)?\.jpg$           /bilder/galleri-innergard-fasad.webp [R=301,L]
 # PDF:er har samma filnamn som förut
 RewriteCond %{DOCUMENT_ROOT}/dokument/$1 -f
 RewriteRule ^wp-content/uploads/\d{4}/\d{2}/([^/]+\.pdf)$              /dokument/$1          [R=301,L]

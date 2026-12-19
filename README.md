@@ -72,5 +72,5 @@ Lägg PDF:en i `dokument/` och lägg till en rad i `newcomerDocs` eller `forms` 
 
 ## Byta bilder
 
-Ersätt filerna i `bilder/` med samma namn: `header.jpg` (stora bilden på startsidan),
-`fasad.jpg` (huset), `galleri-1.jpg`, `galleri-2.jpg`. Fler galleribilder läggs till i `galleri.html`.
+Använd bara bilder som föreningen har tillstånd att publicera. Galleribilderna (`bilder/galleri-*.webp`) kommer från mäklarfirman
+med skriftligt OK (2026-12-18). Delningsbilden för sociala medier är `bilder/delningsbild.jpg` (1200×630). Fler galleribilder läggs till i `galleri.html`.
