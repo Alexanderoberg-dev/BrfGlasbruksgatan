@@ -289,6 +289,7 @@ p { margin: 0 0 1em; }
   background: radial-gradient(circle at 30% 30%, rgba(217,164,59,.18), transparent 55%), repeating-linear-gradient(45deg, rgba(255,255,255,.035) 0 2px, transparent 2px 22px), var(--sea-deep); }
 .map-consent svg { width: 44px; height: 44px; color: var(--ochre); }
 .map-consent p { max-width: 340px; font-size: .95rem; margin: 0; }
+.map-consent a { color: var(--ochre); }
 .map-frame iframe { width: 100%; height: 100%; min-height: 380px; border: 0; display: block; filter: saturate(.85); }
 
 /* ---------- Page hero (undersidor) ---------- */

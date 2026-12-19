@@ -20,7 +20,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261215b">
+  <link rel="stylesheet" href="css/style.css?v=20261219">
 </head>
 <body class="page-home">
   <a class="skip-link" href="#main">Hoppa till innehåll</a>
@@ -144,7 +144,13 @@
             <address>BRF Glasbruksgatan i Limhamn<br>Glasbruksgatan 2B / Östra Ansgarigatan 69<br>216 14 Limhamn</address>
             <p style="margin:0"><a class="btn btn-primary" href="https://maps.app.goo.gl/pYzoM2kpo8Py1htg9" target="_blank" rel="noopener">Vägbeskrivning</a></p>
           </div>
-          <div class="map-frame"><iframe src="https://www.google.com/maps?q=Glasbruksgatan+2B,+216+14+Limhamn&z=16&output=embed" title="Karta över Glasbruksgatan 2B i Limhamn" loading="lazy"></iframe></div>
+          <div class="map-frame" data-map-src="https://www.google.com/maps?q=Glasbruksgatan+2B,+216+14+Limhamn&amp;z=16&amp;output=embed">
+            <div class="map-consent">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              <p>Kartan kommer från Google Maps. När du visar den skickas bland annat din IP-adress till Google, som kan sätta kakor. <a href="/integritetspolicy#karta">Läs mer</a></p>
+              <button type="button" class="btn btn-primary" data-map-load>Visa kartan</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -196,6 +202,6 @@
     </div>
   </footer>
   <script src="js/data.js?v=20261215b"></script>
-  <script src="js/main.js?v=20261215b"></script>
+  <script src="js/main.js?v=20261219"></script>
 </body>
 </html>
