@@ -1,0 +1,77 @@
+# Publicerar hemsidan till Cloudflare Pages varje gång något pushas till main.
+# Gör ingenting förrän de två hemliga variablerna (Secrets) finns i GitHub:
+#   Settings → Secrets and variables → Actions
+#     CLOUDFLARE_API_TOKEN  – API-token med behörigheten "Cloudflare Pages: Edit"
+#     CLOUDFLARE_ACCOUNT_ID – konto-id (syns i Cloudflares panel, Workers & Pages)
+# Säkerhetsrubriker och omdirigeringar ligger i _headers och _redirects.
+
+name: Publicera till Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-cloudflare
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  PROJEKT: brfglasbruksgatan
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kolla att Cloudflare är inställt
+        id: koll
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::notice::Cloudflare är inte inställt än (secrets saknas). Hoppar över."
+            echo "klar=nej" >> "$GITHUB_OUTPUT"
+          else
+            echo "klar=ja" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Hämta koden
+        if: steps.koll.outputs.klar == 'ja'
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Samla nyheterna i en fil
+        if: steps.koll.outputs.klar == 'ja'
+        run: |
+          jq -n '[inputs | . + {fil: (input_filename | split("/") | last | sub("\\.json$"; ""))}]' data/nyheter/*.json > data/nyheter.json
+          echo "Antal nyheter: $(jq length data/nyheter.json)"
+
+      - name: Plocka ihop filerna som ska publiceras
+        if: steps.koll.outputs.klar == 'ja'
+        run: |
+          mkdir -p ../publicera
+          rsync -a ./ ../publicera/ \
+            --exclude '.git*' \
+            --exclude '.github/' \
+            --exclude 'Claude outputs/' \
+            --exclude 'README.md' \
+            --exclude '.pages.yml' \
+            --exclude '.htaccess' \
+            --exclude 'data/nyheter/'
+          echo "Filer att publicera: $(find ../publicera -type f | wc -l)"
+
+      - name: Ladda upp till Cloudflare Pages
+        if: steps.koll.outputs.klar == 'ja'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          # Skapar projektet första gången (felet ignoreras om det redan finns)
+          npx --yes wrangler@4 pages project create "$PROJEKT" --production-branch=main || true
+          npx --yes wrangler@4 pages deploy ../publicera --project-name="$PROJEKT" --branch=main --commit-dirty=true
+          echo "Klart! Hemsidan är publicerad på Cloudflare Pages."

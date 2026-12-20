@@ -106,6 +106,8 @@ jobs:
               --exclude README.md \
               --exclude-glob .pages.yml \
               --exclude '^data/nyheter/' \
+              --exclude-glob _headers \
+              --exclude-glob _redirects \
               ./ $SFTP_DIR;
             bye"
           echo "Klart! Hemsidan är publicerad på one.com."

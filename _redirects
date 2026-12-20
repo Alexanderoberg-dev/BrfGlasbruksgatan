@@ -1,0 +1,109 @@
+# ==========================================================
+# Omdirigeringar för Cloudflare Pages (ersätter .htaccess)
+# Cloudflare sköter själv: https, /sida.html -> /sida, /index.html -> /,
+# att /kontakt visar kontakt.html och att 404.html visas.
+# www -> utan www görs med en Redirect Rule i Cloudflare (se README).
+# Format: källa  mål  kod. Första regel som passar gäller.
+# ==========================================================
+
+# ---------- Gamla WordPress-sidor -> nya sidor ----------
+/nyheter/                 /nyheter              301
+/nyinflyttad/             /nyinflyttad          301
+/stadgar/                 /stadgar              301
+/blanketter/              /blanketter           301
+/om-oss/                  /om-oss               301
+/galleri/                 /galleri              301
+/kontakta-oss             /kontakt              301
+/kontakta-oss/            /kontakt              301
+/kontakt/                 /kontakt              301
+/integritetspolicy/       /integritetspolicy    301
+/maklarinfo               /maklare              301
+/maklarinfo/              /maklare              301
+/maklarinformation        /maklare              301
+/maklarinformation/       /maklare              301
+/maklare/                 /maklare              301
+/ekonomi/                 /ekonomi              301
+/arsredovisning           /ekonomi              301
+/arsredovisning/          /ekonomi              301
+/arsredovisningar         /ekonomi              301
+/arsredovisningar/        /ekonomi              301
+/stamma/                  /stamma               301
+/foreningsstamma          /stamma               301
+/foreningsstamma/         /stamma               301
+/arsstamma                /stamma               301
+/arsstamma/               /stamma               301
+/motion                   /stamma               301
+/motion/                  /stamma               301
+/motioner                 /stamma               301
+/motioner/                /stamma               301
+/overnattning/            /overnattning         301
+/overnattningslagenhet    /overnattning         301
+/overnattningslagenhet/   /overnattning         301
+/gastlagenhet             /overnattning         301
+/gastlagenhet/            /overnattning         301
+/gastrum                  /overnattning         301
+/gastrum/                 /overnattning         301
+/vanliga-fragor/          /vanliga-fragor       301
+/faq                      /vanliga-fragor       301
+/faq/                     /vanliga-fragor       301
+/fragor                   /vanliga-fragor       301
+/fragor/                  /vanliga-fragor       301
+/fragor-och-svar          /vanliga-fragor       301
+/fragor-och-svar/         /vanliga-fragor       301
+/english/                 /english              301
+/en                       /english              301
+/en/                      /english              301
+/engelska                 /english              301
+/engelska/                /english              301
+/in-english               /english              301
+/in-english/              /english              301
+/feed                     /nyheter              301
+/feed/                    /nyheter              301
+/comments/feed            /nyheter              301
+/comments/feed/           /nyheter              301
+
+# ---------- Gamla nyhetsinlägg -> rätt nyhet på nyhetssidan ----------
+/2026/03/12/varen-nalkas-och-lite-nyheter-pa-hemsidan              /nyheter#varen-nalkas-2026               301
+/2026/03/12/varen-nalkas-och-lite-nyheter-pa-hemsidan/             /nyheter#varen-nalkas-2026               301
+/2024/12/18/information-gallande-element-och-tatningslister        /nyheter#element-och-tatningslister      301
+/2024/12/18/information-gallande-element-och-tatningslister/       /nyheter#element-och-tatningslister      301
+/2024/09/26/nu-finns-det-blanketter-att-hamta-direkt-fran-var-hemsida   /nyheter#blanketter-pa-hemsidan     301
+/2024/09/26/nu-finns-det-blanketter-att-hamta-direkt-fran-var-hemsida/  /nyheter#blanketter-pa-hemsidan     301
+/2024/09/06/hemsidan-uppdateras-for-fullt                          /nyheter#hemsidan-uppdateras             301
+/2024/09/06/hemsidan-uppdateras-for-fullt/                         /nyheter#hemsidan-uppdateras             301
+/2024/08/26/kameraovervakning-i-kallarforrad                       /nyheter#kameraovervakning-kallarforrad  301
+/2024/08/26/kameraovervakning-i-kallarforrad/                      /nyheter#kameraovervakning-kallarforrad  301
+/2024/02/18/inlagg1                                                /nyheter#valkommen                       301
+/2024/02/18/inlagg1/                                               /nyheter#valkommen                       301
+
+# ---------- Övriga WordPress-adresser ----------
+/wp-admin                 /                     301
+/wp-login.php             /                     301
+/wp-json                  /                     301
+/xmlrpc.php               /                     301
+/2019                     /nyheter              301
+/2020                     /nyheter              301
+/2021                     /nyheter              301
+/2022                     /nyheter              301
+/2023                     /nyheter              301
+/2024                     /nyheter              301
+/2025                     /nyheter              301
+/2026                     /nyheter              301
+
+# ---------- Regler med * eller :namn (måste ligga sist) ----------
+/wp-admin/*               /                     301
+/wp-json/*                /                     301
+/category/*               /nyheter              301
+/tag/*                    /nyheter              301
+/author/*                 /nyheter              301
+# Årsarkiv och övriga gamla inlägg
+/2019/*                   /nyheter              301
+/2020/*                   /nyheter              301
+/2021/*                   /nyheter              301
+/2022/*                   /nyheter              301
+/2023/*                   /nyheter              301
+/2024/*                   /nyheter              301
+/2025/*                   /nyheter              301
+/2026/*                   /nyheter              301
+# Gamla PDF:er i wp-content har samma filnamn som förut (gamla bildadresser ger 404)
+/wp-content/uploads/:y/:m/:fil   /dokument/:fil   301
