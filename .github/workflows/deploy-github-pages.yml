@@ -1,0 +1,67 @@
+# Publicerar hemsidan på GitHub Pages varje gång något pushas till main.
+# Kräver att Pages är påslaget: Settings → Pages → Source: "GitHub Actions",
+# och Custom domain: brfglasbruksgatan.se (med "Enforce HTTPS").
+# Säkerhetsreglerna ligger som <meta> i varje HTML-sida, och gamla adresser
+# omdirigeras av js/omdirigering.js (laddas av 404.html).
+
+name: Publicera till GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  bygg:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hämta koden
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Samla nyheterna i en fil
+        run: |
+          jq -n '[inputs | . + {fil: (input_filename | split("/") | last | sub("\\.json$"; ""))}]' data/nyheter/*.json > data/nyheter.json
+          echo "Antal nyheter: $(jq length data/nyheter.json)"
+
+      - name: Plocka ihop filerna som ska publiceras
+        run: |
+          mkdir -p "$RUNNER_TEMP/publicera"
+          rsync -a ./ "$RUNNER_TEMP/publicera"/ \
+            --exclude '.git*' \
+            --exclude '.github/' \
+            --exclude 'Claude outputs/' \
+            --exclude 'README.md' \
+            --exclude '.pages.yml' \
+            --exclude '.htaccess' \
+            --exclude '_headers' \
+            --exclude '_redirects' \
+            --exclude 'data/nyheter/'
+          echo "brfglasbruksgatan.se" > "$RUNNER_TEMP/publicera"/CNAME
+          echo "Filer att publicera: $(find "$RUNNER_TEMP/publicera" -type f | wc -l)"
+
+      - name: Förbered för GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/publicera
+
+  publicera:
+    needs: bygg
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publicera
+        id: deploy
+        uses: actions/deploy-pages@v4

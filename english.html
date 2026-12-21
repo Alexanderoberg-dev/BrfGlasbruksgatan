@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <!-- Säkerhetsregler (CSP). Samma som i _headers/.htaccess, för servrar som inte kan skicka egna rubriker (GitHub Pages). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://formspree.io https://*.goatcounter.com; frame-src 'self' https://www.google.com https://maps.google.com; object-src 'self'; form-action 'self' https://formspree.io; base-uri 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <!-- Ändra inte skriptraden nedan: den tillåts av en sha256-hash i CSP:n i .htaccess. Se README.md. -->
   <script>document.documentElement.classList.add('js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
